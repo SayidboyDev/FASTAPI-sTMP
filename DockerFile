@@ -1,0 +1,15 @@
+# Rasmiy, yengil Python obrazi
+FROM python:3.12-slim
+# Ishchi papka
+WORKDIR /code
+# Avval FAQAT requirements ni ko'chiramiz.
+# Sababi: kod o'zgarganda Docker bu qatlamni qayta qurmaydi -> tezroq build.
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+# Endi butun kodni ko'chiramiz
+COPY ./app ./app
+# Qaysi portni ochishini bildiramiz
+EXPOSE 8000
+# Ishga tushirish buyrug'i.
+# --host 0.0.0.0 SHART — aks holda konteyner tashqaridan ko'rinmaydi!
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
