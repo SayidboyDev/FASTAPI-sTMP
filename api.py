@@ -11,7 +11,7 @@ from security import hash_password, check_password, create_token, open_token
 from pydantic import BaseModel  
 import os
 
-api = FastAPI(version='0.0.0.1')
+api = FastAPI(version='1.0.0.1')
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token/")
 
 
