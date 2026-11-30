@@ -4,7 +4,7 @@ from enum import Enum
 from typing import Optional
 
 
-engine = create_engine('sqlite:///database.db')
+engine = create_engine('postgresql://posgres:bb2XMbxPQt9rQKr1ZbDLfUnrSSRCW7LD@dpg-dc6l6ul6e07s73eautr0-a/todo_api_db_02g2')
 
 # type classes
 class Important(str, Enum):
